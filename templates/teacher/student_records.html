@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2>Records: {{ student.name }}</h2>
+        <p class="text-muted mb-0">Semester {{ student.semester }} | {{ student.program }}</p>
+    </div>
+    <div>
+        <a href="{{ url_for('teacher.students') }}" class="btn btn-secondary me-2">Back</a>
+        <a href="{{ url_for('teacher.add_record', student_id=student.id) }}" class="btn btn-success">Add New Record</a>
+    </div>
+</div>
+
+<!-- PREDICTION CARD -->
+<div class="card mb-4 shadow-sm border-primary">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Machine Learning Prediction</h5>
+        <form method="POST" action="{{ url_for('teacher.run_prediction', student_id=student.id) }}" class="m-0">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-sm btn-light fw-bold">Run Prediction Now</button>
+        </form>
+    </div>
+    <div class="card-body">
+        {% if latest_prediction %}
+            <div class="row text-center">
+                <div class="col-md-4">
+                    <h6 class="text-muted">Predicted Result</h6>
+                    <h3 class="fw-bold {{ 'text-success' if latest_prediction.prediction == 'PASS' else 'text-danger' }}">
+                        {{ latest_prediction.prediction }}
+                    </h3>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="text-muted">Risk Level</h6>
+                    {% if latest_prediction.risk_level == 'HIGH' %}
+                        <h3 class="fw-bold text-danger">HIGH</h3>
+                    {% elif latest_prediction.risk_level == 'MEDIUM' %}
+                        <h3 class="fw-bold text-warning text-dark">MEDIUM</h3>
+                    {% else %}
+                        <h3 class="fw-bold text-success">LOW</h3>
+                    {% endif %}
+                </div>
+                <div class="col-md-4">
+                    <h6 class="text-muted">Probability of Passing</h6>
+                    <h3 class="fw-bold">{{ "%.2f"|format(latest_prediction.prediction_probability * 100) }}%</h3>
+                </div>
+            </div>
+            <p class="text-center text-muted mt-2 mb-0"><small>Prediction generated on {{ latest_prediction.prediction_date.strftime('%Y-%m-%d %H:%M') }} using {{ latest_prediction.model_name }}</small></p>
+        {% else %}
+            <p class="text-center text-muted mb-0">No predictions have been generated for this student yet. Click "Run Prediction Now" to use the ML model.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- RECORDS TABLE -->
+<div class="table-responsive bg-white p-3 rounded shadow-sm">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Date</th>
+                <th>Attendance</th>
+                <th>Internal</th>
+                <th>Quiz</th>
+                <th>GPA</th>
+                <th>Previous Res.</th>
+                <th>Final Res.</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in records %}
+            <tr>
+                <td>{{ record.created_at.strftime('%Y-%m-%d') }}</td>
+                <td>{{ record.attendance }}%</td>
+                <td>{{ record.internal_marks }}</td>
+                <td>{{ record.quiz_marks }}</td>
+                <td>{{ record.previous_gpa }}</td>
+                <td>
+                    <span class="badge {{ 'bg-success' if record.previous_result == 'PASS' else 'bg-danger' }}">
+                        {{ record.previous_result }}
+                    </span>
+                </td>
+                <td>
+                    {% if record.final_result %}
+                        <span class="badge {{ 'bg-success' if record.final_result == 'PASS' else 'bg-danger' }}">
+                            {{ record.final_result }}
+                        </span>
+                    {% else %}
+                        <span class="badge bg-secondary">Ongoing</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ url_for('teacher.edit_record', record_id=record.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8" class="text-center text-muted py-4">
+                    No academic records found for this student. Click "Add New Record" to get started.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

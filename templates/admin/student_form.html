@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">{{ action }} Student</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                            <input type="text" name="name" class="form-control" value="{{ form_data.get('name', '') }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email <span class="text-danger">*</span></label>
+                            <input type="email" name="email" class="form-control" value="{{ form_data.get('email', '') }}" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Program</label>
+                            <input type="text" name="program" class="form-control" value="{{ form_data.get('program', 'BCA') }}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Semester <span class="text-danger">*</span></label>
+                            <input type="number" name="semester" class="form-control" min="1" max="8" value="{{ form_data.get('semester', '') }}" required>
+                        </div>
+                    </div>
+
+                    <hr>
+                    <h5 class="mb-3">Login Credentials</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Username <span class="text-danger">*</span></label>
+                            <input type="text" name="username" class="form-control" value="{{ form_data.get('username', '') }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">
+                                Password {% if action == 'Add' %}<span class="text-danger">*</span>{% endif %}
+                            </label>
+                            <input type="password" name="password" class="form-control" {% if action == 'Add' %}required{% endif %}>
+                            {% if action == 'Edit' %}
+                                <small class="text-muted">Leave blank to keep current password.</small>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{{ url_for('admin.students') }}" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">{{ action }} Student</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

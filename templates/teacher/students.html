@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Student Directory</h2>
+<p class="text-muted">Select a student to view or update their academic records.</p>
+
+<div class="table-responsive bg-white p-3 rounded shadow-sm">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Program</th>
+                <th>Semester</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.id }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.program }}</td>
+                <td>{{ student.semester }}</td>
+                <td>
+                    <a href="{{ url_for('teacher.student_records', student_id=student.id) }}" class="btn btn-sm btn-outline-primary">Manage Records</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="text-center text-muted">No students registered yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

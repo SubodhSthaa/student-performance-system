@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Early Warning: At-Risk Students</h2>
+    <span class="badge bg-danger fs-6">High Risk (Probability of Passing < 40%)</span>
+</div>
+
+<p class="text-muted">The following students have been flagged by the Machine Learning model as being at high risk of failing their final exam. Please review their records and intervene early.</p>
+
+<div class="table-responsive bg-white p-3 rounded shadow-sm">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Student Name</th>
+                <th>Email</th>
+                <th>Semester</th>
+                <th>Predicted Result</th>
+                <th>Risk Level</th>
+                <th>Probability of Pass</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pred in predictions %}
+            <tr>
+                <td class="fw-bold">{{ pred.student.name }}</td>
+                <td>{{ pred.student.email }}</td>
+                <td>{{ pred.student.semester }}</td>
+                <td><span class="badge bg-danger">{{ pred.prediction }}</span></td>
+                <td><span class="badge bg-danger">{{ pred.risk_level }}</span></td>
+                <td>{{ "%.2f"|format(pred.prediction_probability * 100) }}%</td>
+                <td>
+                    <a href="{{ url_for('teacher.student_records', student_id=pred.student.id) }}" class="btn btn-sm btn-outline-primary">View Records</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" class="text-center text-success py-4 fw-bold">Excellent! No students are currently flagged as High Risk.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

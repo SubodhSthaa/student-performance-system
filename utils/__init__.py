@@ -1,0 +1,1 @@
+"""Utility helpers (validators, decorators) — populated in Module 3."""

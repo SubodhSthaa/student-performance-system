@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<p>Welcome, {{ session.username }}.</p>
+
+<div class="alert alert-warning shadow-sm mt-3" role="alert">
+    <strong>⚠️ Early Warning System Disclaimer:</strong> Predictions are probabilistic estimates, not guarantees. Use this data to support students academically.
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white mb-3 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Total Students</h5>
+                <p class="display-6">{{ student_count }}</p>
+            </div>
+        </div>
+        <div class="card bg-success text-white mb-3 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Total System Users</h5>
+                <p class="display-6">{{ user_count }}</p>
+            </div>
+        </div>
+        <div class="card bg-danger text-white mb-3 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">High Risk Students</h5>
+                <p class="display-6">{{ risk_data['HIGH'] }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">System Risk Distribution</h5>
+            </div>
+            <div class="card-body d-flex justify-content-center align-items-center">
+                {% if risk_data['total_predicted'] > 0 %}
+                    <div style="max-width: 350px; width: 100%;">
+                        <canvas id="riskChart"></canvas>
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center py-5">No predictions in the system yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if risk_data['total_predicted'] > 0 %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const ctx = document.getElementById('riskChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['Low Risk', 'Medium Risk', 'High Risk'],
+                datasets: [{
+                    data: [{{ risk_data['LOW'] }}, {{ risk_data['MEDIUM'] }}, {{ risk_data['HIGH'] }}],
+                    backgroundColor: ['#198754', '#ffc107', '#dc3545'],
+                    borderWidth: 1
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+        });
+    });
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+/* Global tweaks on top of Bootstrap 5 */
+body {
+    background-color: #f4f6f9;
+    min-height: 100vh;
+}
+
+.navbar-brand {
+    font-weight: 600;
+}
+
+footer {
+    margin-top: 3rem;
+    border-top: 1px solid #e3e3e3;
+}
