@@ -202,18 +202,6 @@ student-performance-system/
 └── docs/                   # Academic documentation (schema, risk definitions)
 ```
 
-## Screenshots
-
-Add screenshots of the application before submission.
-
-  Screen               Screenshot
-  -------------------- --------------------------
-  Login Page           *Insert screenshot here*
-  Teacher Dashboard    *Insert screenshot here*
-  Student Management   *Insert screenshot here*
-  Prediction Result    *Insert screenshot here*
-  At-Risk Analytics    *Insert screenshot here*
-
 ## Running Tests
 
 To verify the authentication, database, and machine-learning risk logic,
